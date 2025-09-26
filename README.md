@@ -54,27 +54,21 @@ This will:
 Here are some example queries you can run:
 
 ```SQL
--- 1. List all patients with their appointments
-SELECT p.first_name, p.last_name, a.appointment_date, d.first_name AS doctor
-FROM appointments a
-JOIN patients p ON a.patient_id = p.patient_id
-JOIN doctors d ON a.doctor_id = d.doctor_id;
-
--- 2. Show all prescriptions for a patient
-SELECT p.first_name, p.last_name, m.name AS medication, pr.dosage, pr.duration
+-- 1. Show all prescriptions for a patient
+SELECT p.first_name, p.last_name, m.name, pm.dose, pm.frequency
 FROM prescriptions pr
-JOIN treatments t ON pr.treatment_id = t.treatment_id
-JOIN appointments a ON t.appointment_id = a.appointment_id
-JOIN patients p ON a.patient_id = p.patient_id
-JOIN medications m ON pr.medication_id = m.medication_id
-WHERE p.patient_id = 1;
+JOIN prescription_medications pm ON pr.prescription_id = pm.prescription_id
+JOIN medications m ON pm.medication_id = m.medication_id
+JOIN medical_records mr ON pr.record_id = mr.record_id
+JOIN patients p ON mr.patient_id = p.patient_id
+WHERE p.patient_id = 3;
 
--- 3. Check invoices and payments
+-- 2. Check invoices and payments
 SELECT i.invoice_id, i.total_amount, pay.amount, pay.method
 FROM invoices i
 JOIN payments pay ON i.invoice_id = pay.invoice_id;
 
--- 4. Find all upcoming appointments with patient & doctor info
+-- 3. Find all upcoming appointments with patient & doctor info
 SELECT
     a.appointment_id,
     a.appointment_start,
@@ -82,6 +76,7 @@ SELECT
     CONCAT(p.first_name, ' ', p.last_name) AS patient_name,
     CONCAT(s.first_name, ' ', s.last_name) AS doctor_name,
     a.status,
+    a.reason,
     c.name AS clinic_name,
     r.room_code
 FROM appointments a
