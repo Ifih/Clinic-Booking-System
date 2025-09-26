@@ -40,7 +40,7 @@ It demonstrates:
 2. Open your **MySQL Workbench** or CLI.  
 3. Run the SQL script:
    ```sql
-   SOURCE clinic_booking_system.sql;
+   SOURCE Clinic_Booking_System.sql;
    
 This will:
 - Create the database clinic_booking_system
@@ -93,8 +93,8 @@ ORDER BY a.appointment_start;
 
 ```
 ## 📂 File Structure
-📁 clinic-booking-system/
- ├── clinic_booking_system.sql   # Main SQL schema + sample data
+📁 Clinic-Booking-System/
+ ├── Clinic_Booking_System.sql   # Main SQL schema + sample data
  ├── README.md                   # Documentation
 ```
 ---
